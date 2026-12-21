@@ -1,0 +1,50 @@
+[
+  {
+    "Values": [
+      "2020-03"
+    ],
+    "Location": "s3://YOUR_BUCKET/silver/metropt/event_month=2020-03"
+  },
+  {
+    "Values": [
+      "2020-04"
+    ],
+    "Location": "s3://YOUR_BUCKET/silver/metropt/event_month=2020-04"
+  },
+  {
+    "Values": [
+      "2020-08"
+    ],
+    "Location": "s3://YOUR_BUCKET/silver/metropt/event_month=2020-08"
+  },
+  {
+    "Values": [
+      "2020-05"
+    ],
+    "Location": "s3://YOUR_BUCKET/silver/metropt/event_month=2020-05"
+  },
+  {
+    "Values": [
+      "2020-02"
+    ],
+    "Location": "s3://YOUR_BUCKET/silver/metropt/event_month=2020-02"
+  },
+  {
+    "Values": [
+      "2020-09"
+    ],
+    "Location": "s3://YOUR_BUCKET/silver/metropt/event_month=2020-09"
+  },
+  {
+    "Values": [
+      "2020-07"
+    ],
+    "Location": "s3://YOUR_BUCKET/silver/metropt/event_month=2020-07"
+  },
+  {
+    "Values": [
+      "2020-06"
+    ],
+    "Location": "s3://YOUR_BUCKET/silver/metropt/event_month=2020-06"
+  }
+]

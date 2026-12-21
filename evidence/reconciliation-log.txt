@@ -1,0 +1,19 @@
+{
+  "quality": {
+    "rows": 3,
+    "fields_per_row": 5,
+    "differences": []
+  },
+  "daily": {
+    "rows": 212,
+    "fields_per_row": 5,
+    "differences": []
+  },
+  "totals": {
+    "ai4i_rows": "10000",
+    "ai4i_failures": "339",
+    "metropt_rows": "1516948",
+    "metropt_gold_days": "212"
+  }
+}
+PASS: all exported fields match; counts and seven flagged dates verified.

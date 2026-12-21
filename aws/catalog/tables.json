@@ -1,0 +1,215 @@
+[
+  {
+    "Name": "gold_failure_by_quality",
+    "Columns": [
+      {
+        "Name": "quality_type",
+        "Type": "string"
+      },
+      {
+        "Name": "units",
+        "Type": "bigint"
+      },
+      {
+        "Name": "failures",
+        "Type": "bigint"
+      },
+      {
+        "Name": "failure_rate_pct",
+        "Type": "double"
+      },
+      {
+        "Name": "avg_temp_delta_k",
+        "Type": "double"
+      },
+      {
+        "Name": "avg_tool_wear_min",
+        "Type": "double"
+      }
+    ],
+    "PartitionKeys": [],
+    "Location": "s3://YOUR_BUCKET/gold/failure_by_quality/"
+  },
+  {
+    "Name": "gold_metropt_daily",
+    "Columns": [
+      {
+        "Name": "event_date",
+        "Type": "date"
+      },
+      {
+        "Name": "readings",
+        "Type": "bigint"
+      },
+      {
+        "Name": "avg_oil_temp_c",
+        "Type": "double"
+      },
+      {
+        "Name": "avg_motor_current_a",
+        "Type": "double"
+      },
+      {
+        "Name": "avg_tp2_bar",
+        "Type": "double"
+      },
+      {
+        "Name": "failure_report_day",
+        "Type": "int"
+      }
+    ],
+    "PartitionKeys": [],
+    "Location": "s3://YOUR_BUCKET/gold/metropt_daily/"
+  },
+  {
+    "Name": "silver_ai4i",
+    "Columns": [
+      {
+        "Name": "udi",
+        "Type": "int"
+      },
+      {
+        "Name": "product_id",
+        "Type": "string"
+      },
+      {
+        "Name": "quality_type",
+        "Type": "string"
+      },
+      {
+        "Name": "air_temp_k",
+        "Type": "double"
+      },
+      {
+        "Name": "process_temp_k",
+        "Type": "double"
+      },
+      {
+        "Name": "rotational_speed_rpm",
+        "Type": "int"
+      },
+      {
+        "Name": "torque_nm",
+        "Type": "double"
+      },
+      {
+        "Name": "tool_wear_min",
+        "Type": "int"
+      },
+      {
+        "Name": "machine_failure",
+        "Type": "int"
+      },
+      {
+        "Name": "twf",
+        "Type": "int"
+      },
+      {
+        "Name": "hdf",
+        "Type": "int"
+      },
+      {
+        "Name": "pwf",
+        "Type": "int"
+      },
+      {
+        "Name": "osf",
+        "Type": "int"
+      },
+      {
+        "Name": "rnf",
+        "Type": "int"
+      },
+      {
+        "Name": "temp_delta_k",
+        "Type": "double"
+      },
+      {
+        "Name": "power_w",
+        "Type": "double"
+      }
+    ],
+    "PartitionKeys": [],
+    "Location": "s3://YOUR_BUCKET/silver/ai4i/"
+  },
+  {
+    "Name": "silver_metropt",
+    "Columns": [
+      {
+        "Name": "event_ts",
+        "Type": "timestamp"
+      },
+      {
+        "Name": "tp2",
+        "Type": "double"
+      },
+      {
+        "Name": "tp3",
+        "Type": "double"
+      },
+      {
+        "Name": "h1",
+        "Type": "double"
+      },
+      {
+        "Name": "dv_pressure",
+        "Type": "double"
+      },
+      {
+        "Name": "reservoirs",
+        "Type": "double"
+      },
+      {
+        "Name": "oil_temperature",
+        "Type": "double"
+      },
+      {
+        "Name": "motor_current",
+        "Type": "double"
+      },
+      {
+        "Name": "comp",
+        "Type": "int"
+      },
+      {
+        "Name": "dv_eletric",
+        "Type": "int"
+      },
+      {
+        "Name": "towers",
+        "Type": "int"
+      },
+      {
+        "Name": "mpg",
+        "Type": "int"
+      },
+      {
+        "Name": "lps",
+        "Type": "int"
+      },
+      {
+        "Name": "pressure_switch",
+        "Type": "int"
+      },
+      {
+        "Name": "oil_level",
+        "Type": "int"
+      },
+      {
+        "Name": "caudal_impulses",
+        "Type": "int"
+      },
+      {
+        "Name": "event_date",
+        "Type": "date"
+      }
+    ],
+    "PartitionKeys": [
+      {
+        "Name": "event_month",
+        "Type": "string"
+      }
+    ],
+    "Location": "s3://YOUR_BUCKET/silver/metropt/"
+  }
+]

@@ -1,0 +1,18 @@
+// Queries captured during export and from the existing query tab.
+// Run one block at a time.
+gold_failure_by_quality
+| order by failure_rate_pct desc
+
+gold_metropt_daily
+| order by event_date asc
+
+gold_metropt_daily
+| project event_date, avg_oil_temp_c, avg_motor_current_a
+| order by event_date asc
+| render timechart with (ysplit=panels)
+
+print
+    ai4i_rows = toscalar(silver_ai4i | count),
+    ai4i_failures = toscalar(silver_ai4i | summarize sum(machine_failure)),
+    metropt_rows = toscalar(silver_metropt | count),
+    metropt_gold_days = toscalar(gold_metropt_daily | count)

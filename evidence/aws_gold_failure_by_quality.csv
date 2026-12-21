@@ -1,0 +1,4 @@
+quality_type,units,failures,failure_rate_pct,avg_temp_delta_k,avg_tool_wear_min
+L,6000,235,3.92,10.0,108.4
+M,2997,83,2.77,9.99,107.3
+H,1003,21,2.09,10.06,107.4

@@ -1,0 +1,43 @@
+// Reconstructed read-only transformations from the lab report, recovered schema,
+// original data headers and AWS SQL. These are NOT original exported Azure ETL
+// commands. Run each block separately, inspect results and review types before
+// materializing into empty Silver or Gold targets. Not executed against ADX.
+
+// Bronze AI4I -> Silver
+ai4i2020
+| project udi=tolong(UDI), product_id=tostring(['Product ID']), quality_type=tostring(Type),
+    air_temp_k=toreal(['Air temperature _K_']), process_temp_k=toreal(['Process temperature _K_']),
+    rotational_speed_rpm=tolong(['Rotational speed _rpm_']), torque_nm=toreal(['Torque _Nm_']),
+    tool_wear_min=tolong(['Tool wear _min_']), machine_failure=tolong(['Machine failure']),
+    twf=tolong(TWF), hdf=tolong(HDF), pwf=tolong(PWF), osf=tolong(OSF), rnf=tolong(RNF)
+| extend temp_delta_k=process_temp_k-air_temp_k,
+    power_w=torque_nm*rotational_speed_rpm*2.0*3.141592653589793/60.0
+
+// Bronze MetroPT -> Silver; original CSV has an index at column 0.
+// Source CSV lines are stored in the single 'data' column.
+metropt3
+| extend fields=parse_csv(data)
+| extend event_ts=todatetime(fields[1])
+| where isnotnull(event_ts)
+| project event_ts, tp2=toreal(fields[2]), tp3=toreal(fields[3]), h1=toreal(fields[4]),
+    dv_pressure=toreal(fields[5]), reservoirs=toreal(fields[6]), oil_temperature=toreal(fields[7]),
+    motor_current=toreal(fields[8]), comp=toint(toreal(fields[9])),
+    dv_eletric=toint(toreal(fields[10])), towers=toint(toreal(fields[11])),
+    mpg=toint(toreal(fields[12])), lps=toint(toreal(fields[13])),
+    pressure_switch=toint(toreal(fields[14])), oil_level=toint(toreal(fields[15])),
+    caudal_impulses=toint(toreal(fields[16])), event_date=startofday(event_ts)
+
+// AI4I Silver -> Gold
+silver_ai4i
+| summarize units=count(), failures=sum(machine_failure), avg_temp_delta_k=round(avg(temp_delta_k),2),
+    avg_tool_wear_min=round(avg(tool_wear_min),1) by quality_type
+| extend failure_rate_pct=round(100.0*toreal(failures)/units,2)
+
+// MetroPT Silver -> Gold
+silver_metropt
+| summarize readings=count(), avg_oil_temp_c=round(avg(oil_temperature),2),
+    avg_motor_current_a=round(avg(motor_current),3), avg_tp2_bar=round(avg(tp2),3) by event_date
+| extend failure_report_day=tolong(iff(event_date in (datetime(2020-04-18),datetime(2020-05-29),
+    datetime(2020-05-30),datetime(2020-06-05),datetime(2020-06-06),datetime(2020-06-07),
+    datetime(2020-07-15)),1,0))
+| order by event_date asc

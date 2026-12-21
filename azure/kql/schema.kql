@@ -1,0 +1,18 @@
+// From original ADX export; retention policy omitted. Run each command separately in an empty target.
+
+.create-merge table ai4i2020 (UDI:long, ['Product ID']:string, Type:string, ['Air temperature _K_']:real, ['Process temperature _K_']:real, ['Rotational speed _rpm_']:long, ['Torque _Nm_']:real, ['Tool wear _min_']:long, ['Machine failure']:long, TWF:long, HDF:long, PWF:long, OSF:long, RNF:long)
+
+.create-or-alter table ai4i2020 ingestion csv mapping 'ai4i2020_mapping'
+```
+[{"Properties":{"Ordinal":"0"},"column":"UDI","datatype":""},{"Properties":{"Ordinal":"1"},"column":"Product ID","datatype":""},{"Properties":{"Ordinal":"2"},"column":"Type","datatype":""},{"Properties":{"Ordinal":"3"},"column":"Air temperature _K_","datatype":""},{"Properties":{"Ordinal":"4"},"column":"Process temperature _K_","datatype":""},{"Properties":{"Ordinal":"5"},"column":"Rotational speed _rpm_","datatype":""},{"Properties":{"Ordinal":"6"},"column":"Torque _Nm_","datatype":""},{"Properties":{"Ordinal":"7"},"column":"Tool wear _min_","datatype":""},{"Properties":{"Ordinal":"8"},"column":"Machine failure","datatype":""},{"Properties":{"Ordinal":"9"},"column":"TWF","datatype":""},{"Properties":{"Ordinal":"10"},"column":"HDF","datatype":""},{"Properties":{"Ordinal":"11"},"column":"PWF","datatype":""},{"Properties":{"Ordinal":"12"},"column":"OSF","datatype":""},{"Properties":{"Ordinal":"13"},"column":"RNF","datatype":""}]
+```
+
+.create-merge table metropt3 (data:string)
+
+.create-merge table silver_metropt (event_ts:datetime, tp2:real, tp3:real, h1:real, dv_pressure:real, reservoirs:real, oil_temperature:real, motor_current:real, comp:int, dv_eletric:int, towers:int, mpg:int, lps:int, pressure_switch:int, oil_level:int, caudal_impulses:int, event_date:datetime)
+
+.create-merge table silver_ai4i (udi:long, product_id:string, quality_type:string, air_temp_k:real, process_temp_k:real, rotational_speed_rpm:long, torque_nm:real, tool_wear_min:long, machine_failure:long, twf:long, hdf:long, pwf:long, osf:long, rnf:long, temp_delta_k:real, power_w:real)
+
+.create-merge table gold_failure_by_quality (quality_type:string, units:long, failures:long, avg_temp_delta_k:real, avg_tool_wear_min:real, failure_rate_pct:real)
+
+.create-merge table gold_metropt_daily (event_date:datetime, readings:long, avg_oil_temp_c:real, avg_motor_current_a:real, avg_tp2_bar:real, failure_report_day:long)

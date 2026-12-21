@@ -1,0 +1,92 @@
+Query,Start time,Status,Run time,Data scanned,Query engine version used
+"SELECT
+    (SELECT COUNT(*) FROM silver_metropt) AS metropt_silver_rows,
+    (SELECT COUNT(*) FROM gold_metropt_daily) AS metropt_gold_days",2026-12-13T10:56:08.028-07:00,SUCCEEDED,834 ms,0 MB,Athena engine version 3
+"SELECT quality_type, units, failures, failure_rate_pct
+FROM gold_failure_by_quality
+ORDER BY failure_rate_pct DESC",2026-12-13T10:55:13.883-07:00,SUCCEEDED,672 ms,0.18 KB,Athena engine version 3
+"SELECT COUNT(*) AS ai4i_rows,
+       SUM(machine_failure) AS ai4i_failures
+FROM silver_ai4i",2026-12-13T10:53:59.047-07:00,SUCCEEDED,684 ms,0.75 KB,Athena engine version 3
+SELECT * FROM gold_metropt_daily ORDER BY event_date,2026-12-03T11:22:57.698-07:00,SUCCEEDED,719 ms,5.39 KB,Athena engine version 3
+SELECT * FROM gold_failure_by_quality ORDER BY failure_rate_pct DESC,2026-12-03T11:22:55.345-07:00,SUCCEEDED,754 ms,0.27 KB,Athena engine version 3
+"SELECT *
+FROM gold_metropt_daily
+WHERE failure_report_day = 1
+ORDER BY event_date",2026-11-22T23:09:42.368-07:00,SUCCEEDED,485 ms,5.41 KB,Athena engine version 3
+"SELECT *
+FROM gold_failure_by_quality
+ORDER BY failure_rate_pct DESC",2026-11-22T23:09:18.060-07:00,SUCCEEDED,483 ms,0.27 KB,Athena engine version 3
+"CREATE TABLE gold_metropt_daily
+WITH (
+    format = 'PARQUET',
+    write_compression = 'SNAPPY',
+    external_location = 's3://YOUR_BUCKET/gold/metropt_daily/'
+) AS
+SELECT event_date,
+       COUNT(*) AS readings,
+       ROUND(AVG(oil_temperature), 2) AS avg_oil_temp_c,
+       ROUND(AVG(motor_current), 3) AS avg_motor_current_a,
+       ROUND(AVG(tp2), 3) AS avg_tp2_bar,
+       CASE WHEN event_date IN (
+           DATE '2020-04-18', DATE '2020-05-29', DATE '2020-05-30',
+           DATE '2020-06-05', DATE '2020-06-06', DATE '2020-06-07',
+           DATE '2020-07-15'
+       ) THEN 1 ELSE 0 END AS failure_report_day
+FROM silver_metropt
+GROUP BY event_date",2026-11-22T23:08:49.181-07:00,SUCCEEDED,1.968 sec,4.46 MB,Athena engine version 3
+"CREATE TABLE gold_failure_by_quality
+WITH (
+    format = 'PARQUET',
+    write_compression = 'SNAPPY',
+    external_location = 's3://YOUR_BUCKET/gold/failure_by_quality/'
+) AS
+SELECT quality_type,
+       COUNT(*) AS units,
+       SUM(machine_failure) AS failures,
+       ROUND(100.0 * CAST(SUM(machine_failure) AS DOUBLE) / COUNT(*), 2)
+           AS failure_rate_pct,
+       ROUND(AVG(temp_delta_k), 2) AS avg_temp_delta_k,
+       ROUND(AVG(tool_wear_min), 1) AS avg_tool_wear_min
+FROM silver_ai4i
+GROUP BY quality_type",2026-11-22T23:08:25.824-07:00,SUCCEEDED,1.174 sec,20.14 KB,Athena engine version 3
+"SELECT event_date,
+       COUNT(*) AS readings,
+       ROUND(AVG(oil_temperature), 2) AS avg_oil_temp_c,
+       ROUND(AVG(motor_current), 3) AS avg_motor_current_a
+FROM silver_metropt
+WHERE event_month = '2020-06'
+GROUP BY event_date
+ORDER BY event_date",2026-11-22T23:04:31.654-07:00,SUCCEEDED,748 ms,465.02 KB,Athena engine version 3
+"SELECT event_date,
+       COUNT(*) AS readings,
+       ROUND(AVG(oil_temperature), 2) AS avg_oil_temp_c,
+       ROUND(AVG(motor_current), 3) AS avg_motor_current_a
+FROM silver_metropt
+GROUP BY event_date
+ORDER BY event_date",2026-11-22T23:02:16.573-07:00,SUCCEEDED,1.47 sec,3.32 MB,Athena engine version 3
+"SELECT event_date,
+       COUNT(*) AS readings,
+       ROUND(AVG(oil_temperature), 2) AS avg_oil_temp_c,
+       ROUND(AVG(motor_current), 3) AS avg_motor_current_a
+FROM silver_metropt
+WHERE event_month = '2020-06'
+GROUP BY event_date
+ORDER BY event_date",2026-11-22T23:00:33.146-07:00,SUCCEEDED,1.035 sec,465.02 KB,Athena engine version 3
+"SELECT quality_type,
+       COUNT(*) AS units,
+       SUM(machine_failure) AS failures,
+       ROUND(100.0 * CAST(SUM(machine_failure) AS DOUBLE) / COUNT(*), 2)
+           AS failure_rate_pct
+FROM silver_ai4i
+GROUP BY quality_type
+ORDER BY failure_rate_pct DESC",2026-11-22T22:58:04.731-07:00,SUCCEEDED,910 ms,3.29 KB,Athena engine version 3
+"SELECT COUNT(*) AS total_rows,
+       SUM(machine_failure) AS failures,
+       ROUND(100.0 * CAST(SUM(machine_failure) AS DOUBLE) / COUNT(*), 2)
+           AS failure_rate_pct
+FROM silver_ai4i",2026-11-22T22:57:41.689-07:00,SUCCEEDED,448 ms,0.75 KB,Athena engine version 3
+"SELECT COUNT(*) AS row_count
+FROM silver_metropt",2026-11-22T22:57:13.888-07:00,SUCCEEDED,1.04 sec,0 MB,Athena engine version 3
+"SELECT COUNT(*) AS row_count
+FROM silver_ai4i",2026-11-22T22:55:33.212-07:00,SUCCEEDED,457 ms,0 MB,Athena engine version 3
